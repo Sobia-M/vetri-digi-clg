@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* ---------------- NAVBAR ---------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff;
+}
+
+.logo {
+  height: 38px;
+}
+
+.hamburger {
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.search {
+  flex: 1;
+  max-width: 420px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-actions button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #2ecc71;
+  background: white;
+  color: #2ecc71;
+  white-space: nowrap;
+}
+
+.nav-actions button:hover {
+  background: #2ecc71;
+  color: white;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+  position: fixed;
+  left: -260px;
+  top: 0;
+  width: 260px;
+  height: 100%;
+  background: #fff;
+  padding: 20px;
+  transition: 0.3s;
+  z-index: 1200;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.side-link {
+  display: block;
+  padding: 12px 0;
+  color: #333;
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+}
+
+.side-link:hover {
+  color: #2ecc71;
+}
+
+/* ---------------- OVERLAY ---------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  z-index: 1100;
+}
+
+.overlay.show {
+  display: block;
+}
+
+.checkout-container {
+  display: flex;
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* LEFT */
+.billing {
+  flex: 1;
+}
+
+.billing h2 {
+  margin-bottom: 15px;
+}
+
+.billing input,
+.billing select,
+.billing textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.billing textarea {
+  min-height: 100px;
+}
+
+.row {
+  display: flex;
+  gap: 15px;
+}
+
+/* RIGHT */
+.order {
+  width: 380px;
+}
+
+.order-summary {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.summary-row.total {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.payment-box {
+  background: #c9efc1;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.payment-box h3 {
+  margin-bottom: 15px;
+}
+
+.payment-box label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.payment-box button {
+  width: 100%;
+  padding: 15px;
+  background: #7dd36f;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .checkout-container {
+    flex-direction: column;
+  }
+
+  .order {
+    width: 100%;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}
+/* ---------------- FOOTER ---------------- */
+.footer {
+  background: #c9efc3;
+  padding: 40px 20px 20px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.footer-brand img {
+  width: 70px;
+}
+
+.footer-column h4 {
+  margin-bottom: 12px;
+}
+
+.footer-column a {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer-column a:hover {
+  color: #2fbf00;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #aaa;
+  padding-top: 15px;
+  margin-top: 30px;
+  font-size: 13px;
+}
+
+/* ===================================================
+   RESPONSIVE BREAKPOINTS
+=================================================== */
+
+/* -------- Tablets -------- */
+@media (max-width: 992px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search {
+    max-width: 280px;
+  }
+}
+
+/* -------- Mobile -------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    display: none;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-brand img {
+    margin: auto;
+  }
+}
+
+/* -------- Small Phones -------- */
+@media (max-width: 480px) {
+  .nav-actions button {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .logo {
+    height: 32px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+  <button class="hamburger" id="menuBtn">☰</button>
+
+  <a href="index.html">
+  <img src="Images/logo.png" class="logo" alt="Logo">
+</a>
+
+  <input type="text" id="courseSearch" class="search" placeholder="What do you want to learn?">
+
+
+  <div class="nav-actions">
+    <button class="login-btn" onclick="goLogin()">Login</button>
+    <button class="signup-btn" onclick="goSignup()">SignUp</button>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <h3 class="sidebar-title">Vetri Digital College</h3>
+
+  <a href="#" class="side-link">👤 Profile</a>
+  <a href="mypurchase.html" class="side-link">🛒 My Purchase</a>
+  <a href="settings.html" class="side-link">⚙️ Settings</a>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+
+<section class="checkout-container">
+
+  <!-- LEFT: BILLING DETAILS -->
+  <div class="billing">
+    <h2>Billing Details</h2>
+
+    <div class="row">
+      <input type="text" placeholder="First Name *" required>
+      <input type="text" placeholder="Last Name *" required>
+    </div>
+
+    <input type="text" placeholder="Street address *" required>
+
+    <div class="row">
+      <input type="text" placeholder="Town / City *" required>
+      <select required>
+        <option value="">State *</option>
+        <option>Delhi</option>
+        <option>Maharashtra</option>
+        <option>Karnataka</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <input type="text" placeholder="ZIP Code">
+      <input type="tel" placeholder="Phone *" required>
+    </div>
+
+    <input type="email" placeholder="Email *" required>
+
+    <textarea placeholder="Order notes"></textarea>
+  </div>
+
+  <!-- RIGHT: ORDER + PAYMENT -->
+  <div class="order">
+    <div class="order-summary">
+      <div class="summary-row">
+        <span>Product</span>
+        <span>Subtotal</span>
+      </div>
+
+      <div class="summary-row">
+        <span id="course-name">Python Full Stack Course</span>
+        <span id="course-price">₹500</span>
+      </div>
+
+      <hr>
+
+      <div class="summary-row total">
+        <span>Total</span>
+        <span id="course-total">₹500.00</span>
+      </div>
+    </div>
+
+    <div class="payment-box">
+      <h3>Payment</h3>
+
+      <label><input type="radio" name="payment" checked> Credit Card</label>
+      <label><input type="radio" name="payment"> Google Pay</label>
+      <label><input type="radio" name="payment"> PhonePe</label>
+      <label><input type="radio" name="payment"> Other UPI Apps</label>
+
+      <button id="buyNow">BUY NOW</button>
+    </div>
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo & Brand -->
+    <div class="footer-brand">
+      <a href="index.html">
+  <img src="Images/logo.png" class="logo" alt="Logo">
+</a>
+      <h3>Vetri Digital College</h3>
+    </div>
+
+    <!-- Other Links -->
+    <div class="footer-column">
+      <h4>Other Links</h4>
+      <a href="#">About us</a>
+      <a href="#">Contact us</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of use</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="index.html#instructors">Our Team</a>
+      <a href="index.html#testimonials">Testimonials</a>
+    </div>
+
+    <!-- Address -->
+     <div class="footer-column">
+      <h4>Address</h4>
+
+      <!-- EMAIL -->
+      <a href="mailto:vetridigitalcollege@gmail.com" class="footer-link">
+        📧 vetridigitalcollege@gmail.com
+      </a>
+
+      <!-- PHONE -->
+      <a href="tel:+918438164827" class="footer-link">
+        📞 +91 84381 64827
+      </a>
+      <a href="tel:+918438781327" class="footer-link">
+        📞 +91 84387 81327
+      </a>
+
+      <!-- LOCATION -->
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=VTS+VIS+April's+Complex+Surandai"
+        target="_blank"
+        class="footer-link"
+      >
+        📍 VTS & VIS, April's Complex, Shanthi Complex, Surandai
+      </a>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    Copyright © 2025 Vetri Digital College | All Rights Reserved
+  </div>
+</footer>
+
+<script>
+    const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+menuBtn.onclick = () => {
+  sidebar.classList.add("open");
+  overlay.classList.add("show");
+};
+
+overlay.onclick = () => {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+};
+
+function goLogin() {
+  window.location.href = "login.html";
+}
+
+function goSignup() {
+  window.location.href = "signup.html";
+}
+
+const searchInput = document.querySelector(".search");
+
+searchInput.addEventListener("mouseenter", () => {
+  searchInput.placeholder = "UI / UX Design";
+});
+
+searchInput.addEventListener("mouseleave", () => {
+  searchInput.placeholder = "What do want to learn?";
+});
+
+searchInput.addEventListener("focus", () => {
+  searchInput.placeholder = "UI / UX Design";
+});
+
+searchInput.addEventListener("blur", () => {
+  searchInput.placeholder = "What do want to learn?";
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    const courseSearch = document.getElementById("courseSearch");
+
+    // Correct course filenames
+    const courses = {
+        "python fullstack": "python-fullstack.html",
+        "java fullstack": "java-fullstack.html",
+        "mern stack": "mern-stack.html",
+        "ui/ux design": "ui-ux-design.html",
+        "digital marketing": "digital-marketing.html",
+        "data science": "data-science.html",
+        "nodejs backend": "nodejs-backend.html",
+        "aws": "aws.html",
+        "frontend developer": "frontend.html",
+        "mobile app development": "mobileapp-development.html",
+        "software testing": "software-testing.html"
+    };
+
+    courseSearch.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            const query = courseSearch.value.trim().toLowerCase();
+
+            // Partial match search
+            const matchedCourse = Object.keys(courses).find(course =>
+                course.includes(query)
+            );
+
+            if (matchedCourse) {
+                window.location.href = courses[matchedCourse];
+            } else {
+                alert("Course not found! Please check your spelling or try another course.");
+            }
+        }
+    });
+});
+
+// Dynamic course data (reuse for every course)
+const courseData = {
+  name: "Python Full Stack Course",
+  price: 500
+};
+
+// Load course data
+document.getElementById("course-name").innerText = courseData.name;
+document.getElementById("course-price").innerText = "₹" + courseData.price;
+document.getElementById("course-total").innerText = "₹" + courseData.price.toFixed(2);
+
+// Buy Now click
+document.getElementById("buyNow").addEventListener("click", () => {
+  alert(`Proceeding to payment for ${courseData.name} (₹${courseData.price})`);
+  
+  // Example redirect
+  // window.location.href = "/payment-gateway";
+});
+
+</script>
+
+</body>
+</html>

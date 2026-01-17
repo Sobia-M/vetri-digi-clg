@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* ---------------- NAVBAR ---------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff;
+}
+
+.logo {
+  height: 38px;
+}
+
+.hamburger {
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.search {
+  flex: 1;
+  max-width: 420px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-actions button {
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #2ecc71;
+  background: white;
+  color: #2ecc71;
+  white-space: nowrap;
+}
+
+.nav-actions button:hover {
+  background: #2ecc71;
+  color: white;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+  position: fixed;
+  left: -260px;
+  top: 0;
+  width: 260px;
+  height: 100%;
+  background: #fff;
+  padding: 20px;
+  transition: 0.3s;
+  z-index: 1200;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.side-link {
+  display: block;
+  padding: 12px 0;
+  color: #333;
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+}
+
+.side-link:hover {
+  color: #2ecc71;
+}
+
+/* ---------------- OVERLAY ---------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  z-index: 1100;
+}
+
+.overlay.show {
+  display: block;
+}
+
+.terms-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* padding: 16px; */
+}
+
+.terms-card {
+  background: #ffffff;
+  width: 100%;
+  /* max-width: 720px; */
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.terms-header {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.terms-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+}
+
+.terms-header p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.terms-content {
+  padding: 20px;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+.terms-content h2 {
+  font-size: 1.1rem;
+  margin-top: 20px;
+}
+
+.terms-content p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+.terms-footer {
+  padding: 16px 20px;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: not-allowed;
+  opacity: 0.6;
+  transition: all 0.2s ease;
+}
+
+button.enabled {
+  cursor: pointer;
+  opacity: 1;
+}
+
+button.enabled:hover {
+  background: #4338ca;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .terms-content {
+    max-height: 40vh;
+  }
+
+  .terms-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+
+/* ---------------- FOOTER ---------------- */
+.footer {
+  background: #c9efc3;
+  padding: 40px 20px 20px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.footer-brand img {
+  width: 70px;
+}
+
+.footer-column h4 {
+  margin-bottom: 12px;
+}
+
+.footer-column a {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer-column a:hover {
+  color: #2fbf00;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #aaa;
+  padding-top: 15px;
+  margin-top: 30px;
+  font-size: 13px;
+}
+
+/* ===================================================
+   RESPONSIVE BREAKPOINTS
+=================================================== */
+
+/* -------- Tablets -------- */
+@media (max-width: 992px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search {
+    max-width: 280px;
+  }
+}
+
+/* -------- Mobile -------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .search {
+    display: none;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-brand img {
+    margin: auto;
+  }
+}
+
+/* -------- Small Phones -------- */
+@media (max-width: 480px) {
+  .nav-actions button {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .logo {
+    height: 32px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+  <button class="hamburger" id="menuBtn">☰</button>
+
+  <a href="index.html">
+  <img src="Images/logo.png" class="logo" alt="Logo">
+</a>
+
+  <input type="text" id="courseSearch" class="search" placeholder="What do you want to learn?">
+
+
+  <div class="nav-actions">
+    <button class="login-btn" onclick="goLogin()">Login</button>
+    <button class="signup-btn" onclick="goSignup()">SignUp</button>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <h3 class="sidebar-title">Vetri Digital College</h3>
+
+  <a href="profile.html" class="side-link">👤 Profile</a>
+  <a href="mypurchase.html" class="side-link">🛒 My Purchase</a>
+  <a href="settings.html" class="side-link">⚙️ Settings</a>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+
+<div class="terms-wrapper">
+  <div class="terms-card">
+    <header class="terms-header">
+      <h1>Terms of Use</h1>
+      <p>Last updated: January 2026</p>
+    </header>
+
+    <div class="terms-content" id="termsContent">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By accessing or using our service, you agree to be bound by these
+        Terms of Use and all applicable laws and regulations.
+      </p>
+
+      <h2>2. Use of the Service</h2>
+      <p>
+        You agree to use the service only for lawful purposes and in a way
+        that does not infringe the rights of others.
+      </p>
+
+      <h2>3. Intellectual Property</h2>
+      <p>
+        All content, trademarks, and data on this website are the property
+        of their respective owners and protected by law.
+      </p>
+
+      <h2>4. Limitation of Liability</h2>
+      <p>
+        We are not liable for any damages arising from the use or inability
+        to use our service.
+      </p>
+
+      <h2>5. Changes to These Terms</h2>
+      <p>
+        We may update these Terms at any time. Continued use of the service
+        means you accept the revised terms.
+      </p>
+    </div>
+
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo & Brand -->
+    <div class="footer-brand">
+      <a href="index.html">
+  <img src="Images/logo.png" class="logo" alt="Logo">
+</a>
+      <h3>Vetri Digital College</h3>
+    </div>
+
+    <!-- Other Links -->
+    <div class="footer-column">
+      <h4>Other Links</h4>
+      <a href="about.html">About us</a>
+      <a href="contact-us.html">Contact us</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-use.html">Terms of use</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="index.html#instructors">Our Team</a>
+      <a href="index.html#testimonials">Testimonials</a>
+    </div>
+
+    <!-- Address -->
+     <div class="footer-column">
+      <h4>Address</h4>
+
+      <!-- EMAIL -->
+      <a href="mailto:vetridigitalcollege@gmail.com" class="footer-link">
+        📧 vetridigitalcollege@gmail.com
+      </a>
+
+      <!-- PHONE -->
+      <a href="tel:+918438164827" class="footer-link">
+        📞 +91 84381 64827
+      </a>
+      <a href="tel:+918438781327" class="footer-link">
+        📞 +91 84387 81327
+      </a>
+
+      <!-- LOCATION -->
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=VTS+VIS+April's+Complex+Surandai"
+        target="_blank"
+        class="footer-link"
+      >
+        📍 VTS & VIS, April's Complex, Shanthi Complex, Surandai
+      </a>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    Copyright © 2025 Vetri Digital College | All Rights Reserved
+  </div>
+</footer>
+
+<script>
+    const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+menuBtn.onclick = () => {
+  sidebar.classList.add("open");
+  overlay.classList.add("show");
+};
+
+overlay.onclick = () => {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+};
+
+function goLogin() {
+  window.location.href = "login.html";
+}
+
+function goSignup() {
+  window.location.href = "signup.html";
+}
+
+const searchInput = document.querySelector(".search");
+
+searchInput.addEventListener("mouseenter", () => {
+  searchInput.placeholder = "UI / UX Design";
+});
+
+searchInput.addEventListener("mouseleave", () => {
+  searchInput.placeholder = "What do want to learn?";
+});
+
+searchInput.addEventListener("focus", () => {
+  searchInput.placeholder = "UI / UX Design";
+});
+
+searchInput.addEventListener("blur", () => {
+  searchInput.placeholder = "What do want to learn?";
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    const courseSearch = document.getElementById("courseSearch");
+
+    // Correct course filenames
+    const courses = {
+        "python fullstack": "python-fullstack.html",
+        "java fullstack": "java-fullstack.html",
+        "mern stack": "mern-stack.html",
+        "ui/ux design": "ui-ux-design.html",
+        "digital marketing": "digital-marketing.html",
+        "data science": "data-science.html",
+        "nodejs backend": "nodejs-backend.html",
+        "aws": "aws.html",
+        "frontend developer": "frontend.html",
+        "mobile app development": "mobileapp-development.html",
+        "software testing": "software-testing.html"
+    };
+
+    courseSearch.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            const query = courseSearch.value.trim().toLowerCase();
+
+            // Partial match search
+            const matchedCourse = Object.keys(courses).find(course =>
+                course.includes(query)
+            );
+
+            if (matchedCourse) {
+                window.location.href = courses[matchedCourse];
+            } else {
+                alert("Course not found! Please check your spelling or try another course.");
+            }
+        }
+    });
+});
+
+const termsContent = document.getElementById("termsContent");
+const checkbox = document.getElementById("agreeCheckbox");
+const button = document.getElementById("acceptBtn");
+
+// Enable checkbox only after scrolling to bottom
+termsContent.addEventListener("scroll", () => {
+  const isBottom =
+    termsContent.scrollTop + termsContent.clientHeight >=
+    termsContent.scrollHeight - 5;
+
+  if (isBottom) {
+    checkbox.disabled = false;
+  }
+});
+
+// Enable button when checkbox is checked
+checkbox.addEventListener("change", () => {
+  if (checkbox.checked) {
+    button.disabled = false;
+    button.classList.add("enabled");
+  } else {
+    button.disabled = true;
+    button.classList.remove("enabled");
+  }
+});
+
+// Example action on accept
+button.addEventListener("click", () => {
+  alert("Terms accepted!");
+});
+
+
+</script>
+
+</body>
+</html>

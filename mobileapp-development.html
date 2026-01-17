@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile App development</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+:root {
+  --green: #2db300;
+  --light-green: #cfeec8;
+  --mint: #8ee3d4;
+}
+
+/* BODY */
+body {
+  background: #f5f5f5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #fff;
+  white-space: nowrap;
+}
+
+
+
+.hamburger {
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.logo {
+  height: 40px;
+}
+
+.search {
+  flex: 1;
+  min-width: 100px;
+  max-width: 360px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+
+.nav-actions button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #2ecc71;
+  background: white;
+  color: #2ecc71;
+}
+
+.nav-actions button:hover {
+  background: #2ecc71;
+  color: white;
+  border: none;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  left: -260px;
+  top: 0;
+  width: 260px;
+  height: 100%;
+  background: #fff;
+  padding: 20px;
+  transition: 0.3s;
+  z-index: 1200;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.side-link {
+  display: block;
+  padding: 12px 0;
+  color: #333;
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+}
+
+.side-link:hover {
+  color: #2ecc71;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  z-index: 1100;
+}
+
+.overlay.show {
+  display: block;
+}
+
+
+.course-hero {
+    background: #8ee6d4;
+    padding: 20px 20px;
+}
+
+.course-content {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 0 16px;
+}
+.course-tabs {
+  width: max-content;
+}
+
+.course-content h1 {
+    color: #2da800;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 18px;
+    color: #000;
+    line-height: 1.6;
+    max-width: 750px;
+}
+
+.instructor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.avatars img {
+    border-radius: 50%;
+    border: 2px solid #fff;
+    margin-right: -10px;
+}
+
+.instructor span {
+    font-size: 16px;
+    color: #000;
+}
+
+.price {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.price .old {
+    text-decoration: line-through;
+    color: #555;
+    font-size: 20px;
+}
+
+.price .new {
+    font-size: 28px;
+    font-weight: bold;
+    color: #000;
+}
+
+.buy-btn {
+    background: #2fb300;
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.buy-btn:hover {
+    background: #249100;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.features-section {
+      width: 100%;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 20px;
+      overflow-x: hidden;
+    }
+
+    .features-section h2 {
+      font-weight: 600;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      color: #111;
+    }
+
+    .features-container {
+      /* display: flex;
+      flex-wrap: wrap; */
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      justify-content: center;
+      gap: 20px;
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+
+    .feature-item {
+      /* flex: 1 1 180px; */
+      min-width: 150px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .feature-item svg {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 10px;
+      stroke: #28a745;
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .feature-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .feature-item p {
+      font-size: 0.9rem;
+      color: #555;
+      margin: 0;
+    }
+
+
+.course-wrapper {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Tabs */
+.course-tabs {
+  display: flex;
+  gap: 10px;
+  background: #d8f2d1;
+  padding: 12px;
+  border-radius: 10px;
+  width: fit-content;
+}
+
+.tab-btn {
+  border: none;
+  background: #ffffff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #2dbd3a;
+  color: #fff;
+}
+
+/* Content */
+.tab-content {
+  margin-top: 25px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.section-title {
+  font-size: 20px;
+  margin: 25px 0 12px;
+}
+
+/* Pills */
+.skills,
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skills span,
+.tools span {
+  background: #e8f6f0;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.text {
+  line-height: 1.7;
+  color: #333;
+  font-size: 15px;
+}
+
+
+
+.curriculum-wrapper {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.curriculum-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.download-btn {
+  background: #2dbd3a;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.accordion-item {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.accordion-header {
+  padding: 14px 18px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.accordion-header.locked {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.accordion-content {
+  display: none;
+  padding: 15px 18px;
+  background: #fafafa;
+}
+
+.accordion-content a {
+  display: block;
+  margin-bottom: 10px;
+  color: #2dbd3a;
+  text-decoration: none;
+}
+
+.show {
+  display: block;
+}
+
+.show-more-btn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 18px;
+  border: 1px solid #2dbd3a;
+  background: white;
+  color: #000;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.reviews-section {
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.review-carousel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.review-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  flex: 1;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.review-header img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+}
+
+.stars {
+  color: gold;
+  margin: 5px 0;
+}
+
+.nav-btn {
+  background: white;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.nav-btn.right {
+  background: #2dbd3a;
+  color: white;
+}
+
+.dots {
+  text-align: center;
+  margin: 15px 0;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #ccc;
+  border-radius: 50%;
+  margin: 0 4px;
+}
+
+.dot.active {
+  background: #2dbd3a;
+}
+
+.write-review-btn {
+  display: block;
+  margin: 20px auto;
+  background: #2dbd3a;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+.close-btn {
+  background: #ccc;
+  margin-top: 10px;
+}
+
+
+/* ---------- FOOTER ---------- */
+/*footer section*/
+
+.footer {
+  background: #c9efc3;
+  padding: 40px 20px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+.footer-brand img {
+  width: 70px;
+}
+
+.footer-brand h3 {
+  margin-top: 10px;
+}
+
+.footer-column h4 {
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.footer-column a {
+  display: block;
+  text-decoration: none;
+  color: #000;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer-column a:hover {
+  color: #2fbf00;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #aaa;
+  padding-top: 15px;
+  margin-top: 30px;
+  font-size: 13px;
+}
+
+/* ================= TABLET & BELOW ================= */
+@media (max-width: 768px) {
+
+   .navbar {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .course-tabs {
+    width: 100%;
+  }
+}
+  .section-title {
+    font-size: 18px;
+  }
+
+  .text {
+    font-size: 14px;
+  }
+
+  .search {
+    max-width: 200px;
+  }
+
+  .curriculum-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .nav-btn {
+    display: none;
+  }
+
+
+/* ================= MOBILE ================= */
+@media (max-width: 600px) {
+  .features-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
+
+  .tab-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .skills span,
+  .tools span {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .search {
+    max-width: 140px;
+  }
+
+  .nav-actions button {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .logo {
+    height: 32px;
+  }
+
+  .course-hero {
+    padding: 30px 15px;
+  }
+
+  .course-content h1 {
+    font-size: 24px;
+  }
+.course-content {
+    margin: 20px auto;
+  }
+  .buy-btn {
+    width: 100%;
+  }
+}
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-column a {
+    justify-content: center;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="navbar">
+  <button class="hamburger" id="menuBtn">☰</button>
+
+   <a href="index.html">
+  <img src="Images/logo.png" class="logo" alt="Logo">
+</a>
+
+
+  <input type="text" id="courseSearch" class="search" placeholder="What do you want to learn?">
+
+
+
+  <div class="nav-actions">
+    <button class="login-btn" onclick="goLogin()">Login</button>
+    <button class="signup-btn" onclick="goSignup()">SignUp</button>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <h3 class="sidebar-title">Vetri Digital College</h3>
+
+  <a href="profile.html" class="side-link">👤 Profile</a>
+  <a href="mypurchase.html" class="side-link">🛒 My Purchase</a>
+  <a href="settings.html" class="side-link">⚙️ Settings</a>
+</aside>
+
+<div class="overlay" id="overlay"></div>
+
+
+<section class="course-hero">
+    <div class="course-content">
+        <h1>Mobile App Development</h1>
+
+        <p class="description">
+            Master the Art of Mobile App Development: Build Code. Innovate. Learn in-demand skills, earn a certificate, and unlock endless opportunities!
+        </p>
+
+        <div class="instructor">
+            <div class="avatars">
+                <img src="https://i.pravatar.cc/40?img=3" alt="Instructor">
+                <img src="https://i.pravatar.cc/40?img=5" alt="Instructor">
+            </div>
+            <span>Instructor: Saran, Deepan</span>
+        </div>
+
+        <div class="price">
+            <span class="old">₹1,500</span>
+            <span class="new">₹500</span>
+        </div>
+
+        <button class="buy-btn" onclick="buyNow()">Buy Now</button>
+    </div>
+</section>
+
+<section class="features-section">
+    <h2>Mobile App Development Course Features</h2>
+    <div class="features-container">
+      
+      <!-- Anyone -->
+      <div class="feature-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5.5 21c0-3 5-3 6.5-3s6.5 0 6.5 3"/></svg>
+        <h3>Anyone</h3>
+        <p>Can learn (IT/Non IT)</p>
+      </div>
+
+      <!-- Learners -->
+      <div class="feature-item">
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="14" r="2"/><path d="M6 9v5m6-5v5m6-5v5"/></svg>
+        <h3>100+</h3>
+        <p>Learners</p>
+      </div>
+
+      <!-- Payment -->
+      <div class="feature-item">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <h3>1 Time</h3>
+        <p>Payment</p>
+      </div>
+
+      <!-- Content Duration -->
+      <div class="feature-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <h3>90Hrs</h3>
+        <p>Content Duration</p>
+      </div>
+
+      <!-- Languages -->
+      <div class="feature-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20m10-10H2"/></svg>
+        <h3>Languages</h3>
+        <p>Tamil, English</p>
+      </div>
+
+    </div>
+  </section>
+
+
+<div class="course-wrapper">
+
+  <!-- Tabs -->
+  <div class="course-tabs">
+    <button class="tab-btn active" data-tab="overview">Course Overview</button>
+    <button class="tab-btn" data-tab="reviews">Reviews</button>
+  </div>
+
+  <!-- Content -->
+  <div class="tab-content">
+
+    <!-- Course Overview -->
+    <div id="overview" class="tab-panel active">
+
+      <h3 class="section-title">Skills you'll gain</h3>
+      <div class="skills">
+  <span>Mobile App Fundamentals</span>
+  <span>UI/UX for Mobile</span>
+  <span>Android Development</span>
+  <span>iOS Development Basics</span>
+  <span>Flutter</span>
+  <span>React Native</span>
+  <span>Dart</span>
+  <span>REST API Integration</span>
+  <span>Firebase</span>
+  <span>Local Storage</span>
+  <span>App Debugging</span>
+  <span>App Testing</span>
+</div>
+
+
+      <h3 class="section-title">Tools You Learn</h3>
+<div class="tools">
+  <span>Android Studio</span>
+  <span>VS Code</span>
+  <span>Flutter SDK</span>
+  <span>React Native CLI</span>
+  <span>Firebase Console</span>
+  <span>Postman</span>
+  <span>GitHub</span>
+</div>
+
+
+      <h3 class="section-title">Mobile App Development Course Details</h3>
+<p class="text">
+  Unlock your potential as a Mobile App Developer with our expertly
+  designed online course. This program covers everything from mobile UI
+  and UX principles to building powerful Android and cross-platform
+  applications using Flutter and React Native. Gain hands-on experience
+  integrating REST APIs, managing data with Firebase, and implementing
+  authentication and real-time features. Whether you're a beginner or
+  looking to enhance your development skills, this course will help you
+  design, build, and deploy high-performance mobile applications and
+  become a job-ready mobile app developer.
+  Learn from industry experts and earn a certification to boost your career!
+</p>
+
+      <h3 class="section-title">Certification Details</h3>
+<p class="text">
+  Upon successfully completing the Mobile App Development Online Course,
+  you will receive an industry-recognized certification that validates
+  your expertise in building Android and cross-platform mobile
+  applications. This certification demonstrates your proficiency in
+  mobile UI design, API integration, Firebase services, app testing, and
+  deployment. It includes a shareable digital badge that you can add to
+  your LinkedIn profile, resume, and professional portfolio to enhance
+  your career prospects in mobile app development.
+</p>
+
+      <div class="curriculum-wrapper">
+
+  <div class="curriculum-header">
+    <h2>Course Curriculum</h2>
+    <a href="mobileapp-development-brochure.pdf" download class="download-btn">
+      Download Brochure
+    </a>
+  </div>
+
+  <div class="accordion" id="curriculum"></div>
+
+</div>
+
+<button id="showMoreBtn" class="show-more-btn">
+  Show more days 
+</button>
+
+    </div>
+
+
+  <!-- Reviews TAB -->
+<div id="reviews" class="tab-panel">
+
+  <div class="reviews-section">
+    <h2>Students Reviews:</h2>
+
+    <div class="review-carousel">
+      <button class="nav-btn left" onclick="prevReview()">‹</button>
+
+      <div class="review-card" id="reviewCard"></div>
+
+      <button class="nav-btn right" onclick="nextReview()">›</button>
+    </div>
+
+    <div class="dots" id="dots"></div>
+
+    <button class="write-review-btn" onclick="openModal()">Write a Review</button>
+  </div>
+
+  <!-- Review Modal -->
+  <div class="modal" id="reviewModal">
+    <div class="modal-content">
+      <h3>Write a Review</h3>
+      <input type="text" id="name" placeholder="Your Name" />
+      <input type="text" id="course" placeholder="Course Name" />
+      <textarea id="reviewText" placeholder="Your Review"></textarea>
+      <button onclick="submitReview()">Submit</button>
+      <button class="close-btn" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+</div>
+
+  </div>
+  
+</div>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo & Brand -->
+    <div class="footer-brand">
+     <a href="index.html">
+  <img src="Images/logo.png" class="logo" alt="Logo">
+</a>
+
+      <h3>Vetri Digital College</h3>
+    </div>
+
+    <!-- Other Links -->
+    <div class="footer-column">
+      <h4>Other Links</h4>
+     <a href="about.html">About us</a>
+      <a href="contact-us.html">Contact us</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-use.html">Terms of use</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="index.html#instructors">Our Team</a>
+      <a href="index.html#testimonials">Testimonials</a>
+
+    </div>
+
+    <!-- Address -->
+     <div class="footer-column">
+      <h4>Address</h4>
+
+      <!-- EMAIL -->
+      <a href="mailto:vetridigitalcollege@gmail.com" class="footer-link">
+        📧 vetridigitalcollege@gmail.com
+      </a>
+
+      <!-- PHONE -->
+      <a href="tel:+918438164827" class="footer-link">
+        📞 +91 84381 64827
+      </a>
+      <a href="tel:+918438781327" class="footer-link">
+        📞 +91 84387 81327
+      </a>
+
+      <!-- LOCATION -->
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=VTS+VIS+April's+Complex+Surandai"
+        target="_blank"
+        class="footer-link"
+      >
+        📍 VTS & VIS, April's Complex, Shanthi Complex, Surandai
+      </a>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    Copyright © 2025 Vetri Digital College | All Rights Reserved
+  </div>
+</footer>
+
+<script>
+    const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+menuBtn.onclick = () => {
+  sidebar.classList.add("open");
+  overlay.classList.add("show");
+};
+
+overlay.onclick = () => {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+};
+
+function goLogin() {
+  window.location.href = "login.html";
+}
+
+function goSignup() {
+  window.location.href = "signup.html";
+}
+
+const searchInput = document.querySelector(".search");
+
+searchInput.addEventListener("mouseenter", () => {
+  searchInput.placeholder = "UI / UX Design";
+});
+
+searchInput.addEventListener("mouseleave", () => {
+  searchInput.placeholder = "What do want to learn?";
+});
+
+searchInput.addEventListener("focus", () => {
+  searchInput.placeholder = "UI / UX Design";
+});
+
+searchInput.addEventListener("blur", () => {
+  searchInput.placeholder = "What do want to learn?";
+});
+
+function buyNow() {
+    alert("Proceeding to payment...");
+}
+
+
+const tabs = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".tab-panel");
+
+ tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(btn => btn.classList.remove("active"));
+    panels.forEach(panel => panel.classList.remove("active"));
+
+    tab.classList.add("active");
+    const activePanel = document.getElementById(tab.dataset.tab);
+    activePanel.classList.add("active");
+
+    activePanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+ 
+  const curriculum = document.getElementById("curriculum");
+  const showMoreBtn = document.getElementById("showMoreBtn");
+
+  for (let day = 1; day <= 50; day++) {
+    const item = document.createElement("div");
+    item.className = "accordion-item";
+
+    if (day > 20) {
+      item.style.display = "none";
+      item.classList.add("hidden-day");
+    }
+
+    if (day === 1) {
+      item.innerHTML = `
+        <div class="accordion-header" onclick="toggleDay(this)">
+          Day ${day}
+          <span>⌄</span>
+        </div>
+        <div class="accordion-content">
+          <a href="https://www.youtube.com/watch?v=FTFaQWZBqQ8" target="_blank">
+            ▶ Introduction to Figma and UI Design Basics
+          </a>
+          <a href="https://www.youtube.com/watch?v=ezldKx-jPag" target="_blank">
+            ▶ Setup Figma Account & Interface Overview
+          </a>
+        </div>
+      `;
+    } else {
+      item.innerHTML = `
+        <div class="accordion-header locked" onclick="lockedAlert()">
+          Day ${day}
+          <span>🔒</span>
+        </div>
+      `;
+    }
+
+    curriculum.appendChild(item);
+  }
+
+  showMoreBtn.addEventListener("click", () => {
+    document.querySelectorAll(".hidden-day").forEach(day => {
+      day.style.display = "block";
+    });
+    showMoreBtn.style.display = "none";
+  });
+
+  function toggleDay(header) {
+    const content = header.nextElementSibling;
+    content.classList.toggle("show");
+  }
+
+  function lockedAlert() {
+    alert("Purchase course");
+  }
+
+
+
+let reviews = JSON.parse(localStorage.getItem("reviews")) || [
+  {
+    name: "Alexander",
+    course: "Python Full Stack",
+    text: "The Python Full Stack course was amazing! It taught me everything from front-end basics to back-end development with Django and Flask.",
+    img: "https://i.pravatar.cc/150?img=3"
+  },
+  {
+    name: "Sophia",
+    course: "Python Full Stack",
+    text: "Hands-on projects and great instructor support. Highly recommended!",
+    img: "https://i.pravatar.cc/150?img=5"
+  },
+  {
+    name: "Michael",
+    course: "Python Full Stack",
+    text: "Very structured curriculum and practical learning.",
+    img: "https://i.pravatar.cc/150?img=8"
+  },
+  {
+    name: "Emma",
+    course: "Python Full Stack",
+    text: "Certification helped me land interviews quickly!",
+    img: "https://i.pravatar.cc/150?img=10"
+  }
+];
+
+let index = 0;
+
+function renderReview() {
+  const r = reviews[index];
+  document.getElementById("reviewCard").innerHTML = `
+    <div class="review-header">
+      <img src="${r.img}">
+      <div>
+        <h3>${r.name}</h3>
+        <p>${r.course}</p>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>
+    <p>“${r.text}”</p>
+  `;
+  renderDots();
+}
+
+function renderDots() {
+  const dots = document.getElementById("dots");
+  dots.innerHTML = "";
+  reviews.forEach((_, i) => {
+    dots.innerHTML += `<span class="dot ${i === index ? 'active' : ''}"></span>`;
+  });
+}
+
+function nextReview() {
+  index = (index + 1) % reviews.length;
+  renderReview();
+}
+
+function prevReview() {
+  index = (index - 1 + reviews.length) % reviews.length;
+  renderReview();
+}
+
+/* Modal */
+function openModal() {
+  document.getElementById("reviewModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("reviewModal").style.display = "none";
+}
+
+function submitReview() {
+  const name = document.getElementById("name").value;
+  const course = document.getElementById("course").value;
+  const text = document.getElementById("reviewText").value;
+
+  if (!name || !text) return alert("Fill all fields");
+
+  reviews.push({
+    name,
+    course,
+    text,
+    img: "https://i.pravatar.cc/150"
+  });
+
+  localStorage.setItem("reviews", JSON.stringify(reviews));
+  index = reviews.length - 1;
+  renderReview();
+  closeModal();
+}
+
+renderReview();
+
+document.addEventListener("DOMContentLoaded", function() {
+    const courseSearch = document.getElementById("courseSearch");
+
+    // Correct course filenames
+    const courses = {
+        "python fullstack": "python-fullstack.html",
+        "java fullstack": "java-fullstack.html",
+        "mern stack": "mern-stack.html",
+        "ui/ux design": "ui-ux-design.html",
+        "digital marketing": "digital-marketing.html",
+        "data science": "data-science.html",
+        "nodejs backend": "nodejs-backend.html",
+        "aws": "aws.html",
+        "frontend developer": "frontend.html",
+        "mobile app development": "mobileapp-development.html",
+        "software testing": "software-testing.html"
+    };
+
+    courseSearch.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            const query = courseSearch.value.trim().toLowerCase();
+
+            // Partial match search
+            const matchedCourse = Object.keys(courses).find(course =>
+                course.includes(query)
+            );
+
+            if (matchedCourse) {
+                window.location.href = courses[matchedCourse];
+            } else {
+                alert("Course not found! Please check your spelling or try another course.");
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>
